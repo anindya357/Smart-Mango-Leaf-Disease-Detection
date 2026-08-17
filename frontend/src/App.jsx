@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
-const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
-const MAX_SIZE = 4 * 1024 * 1024
+//const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+const MAX_SIZE = 10 * 1024 * 1024
 const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 function App() {
@@ -40,7 +40,7 @@ function App() {
     const formData = new FormData()
     formData.append('file', file)
     try {
-      const response = await fetch(`${API_URL}/api/predict`, { method: 'POST', body: formData })
+      const response = await fetch(`/api/predict`, { method: 'POST', body: formData })
       const data = await response.json()
       if (!response.ok) throw new Error(data.detail || 'Prediction failed.')
       setResult(data)
@@ -81,7 +81,7 @@ function App() {
             {preview ? (
               <><img src={preview} alt="Selected mango leaf" /><button className="change-button" onClick={(event) => { event.stopPropagation(); inputRef.current?.click() }}>Change image</button></>
             ) : (
-              <div className="upload-copy"><div className="leaf-icon">⌁</div><h2>Drop your leaf photo here</h2><p>or click to browse your device</p><span>JPG, PNG or WebP · max 4 MB</span></div>
+              <div className="upload-copy"><div className="leaf-icon">⌁</div><h2>Drop your leaf photo here</h2><p>or click to browse your device</p><span>JPG, PNG or WebP · max 10 MB</span></div>
             )}
             <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(event) => selectFile(event.target.files[0])} />
           </div>

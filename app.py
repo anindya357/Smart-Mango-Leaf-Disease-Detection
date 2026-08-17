@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from predict import get_predictor
 
 
-MAX_IMAGE_BYTES = 4 * 1024 * 1024
+MAX_IMAGE_BYTES = 10 * 1024 * 1024
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 
 
@@ -70,7 +70,7 @@ async def predict(file: UploadFile = File(...)) -> PredictionResponse:
 
     contents = await file.read(MAX_IMAGE_BYTES + 1)
     if len(contents) > MAX_IMAGE_BYTES:
-        raise HTTPException(status_code=413, detail="Image must be 4 MB or smaller.")
+        raise HTTPException(status_code=413, detail="Image must be 10 MB or smaller.")
 
     try:
         with Image.open(BytesIO(contents)) as image:
