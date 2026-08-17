@@ -4,15 +4,8 @@
   "functions": {
     "app.py": {
       "maxDuration": 300,
-      "includeFiles": [
-        "model/**"
-      ],
-      "excludeFiles": [
-        "frontend/**",
-        "**/*.ipynb",
-        "test_leaf.jpg",
-        "__pycache__/**"
-      ]
+      "includeFiles": "model/**",
+      "excludeFiles": "{frontend/**,**/*.ipynb,test_leaf.jpg,__pycache__/**}"
     }
   }
 }
