@@ -2,5 +2,8 @@ fastapi>=0.115,<1.0
 uvicorn[standard]>=0.30,<1.0
 python-multipart>=0.0.9,<1.0
 pillow>=10.0,<13.0
-torch>=2.2
+# Vercel Functions do not provide a GPU. Pin the CPU wheel so pip does not
+# bundle several gigabytes of CUDA/NVIDIA runtime packages.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.1+cpu
 transformers>=4.40,<5.0
